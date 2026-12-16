@@ -74,6 +74,7 @@ import com.example.model.AppStage
 import com.example.model.MainTab
 import com.example.model.PanelUiState
 import com.example.ui.components.CrimsonBackgroundLayer
+import com.example.ui.components.SideWindowOverlay
 import com.example.ui.components.SimDemoBadge
 import com.example.ui.screens.CombatSimHubScreen
 import com.example.ui.screens.DashboardScreen
@@ -159,9 +160,13 @@ private fun MainControlDeck(
         }
     }
 
-    // Back button returns to Dashboard from any secondary tab
-    BackHandler(enabled = state.currentTab != MainTab.DASHBOARD) {
-        viewModel.handleBackToDashboard()
+    // Back button closes Side Window first, otherwise returns to Dashboard
+    BackHandler(enabled = state.isSideWindowOpen || state.currentTab != MainTab.DASHBOARD) {
+        if (state.isSideWindowOpen) {
+            viewModel.toggleSideWindowOpen(false)
+        } else {
+            viewModel.handleBackToDashboard()
+        }
     }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -289,6 +294,11 @@ private fun MainControlDeck(
                 }
             }
         }
+
+        SideWindowOverlay(
+            state = state,
+            viewModel = viewModel
+        )
     }
 }
 

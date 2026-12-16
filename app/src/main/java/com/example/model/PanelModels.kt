@@ -216,7 +216,12 @@ data class PanelUiState(
     val showSimWatermark: Boolean = true,
     val autoHideIdleOverlay: Boolean = false,
     val glowIntensity: Float = 0.85f,
-    val recordingPreset: RecordingPreset = RecordingPreset.YOUTUBE_SHOWCASE
+    val recordingPreset: RecordingPreset = RecordingPreset.YOUTUBE_SHOWCASE,
+
+    // Floating Side Window Button & Panel
+    val sideWindowButtonVisible: Boolean = true,
+    val isSideWindowOpen: Boolean = false,
+    val sideWindowOnLeft: Boolean = false
 )
 
 fun defaultEspTargets(): List<EspSimulatedTarget> = listOf(

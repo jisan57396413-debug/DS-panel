@@ -347,6 +347,14 @@ class PanelViewModel : ViewModel() {
     fun toggleSimWatermark(enabled: Boolean) = _uiState.update { it.copy(showSimWatermark = enabled) }
     fun toggleAutoHideOverlay(enabled: Boolean) = _uiState.update { it.copy(autoHideIdleOverlay = enabled) }
     fun setGlowIntensity(value: Float) = _uiState.update { it.copy(glowIntensity = value) }
+    fun toggleSideWindowOpen(open: Boolean) = _uiState.update { it.copy(isSideWindowOpen = open) }
+    fun toggleSideWindowButtonVisible(visible: Boolean) = _uiState.update {
+        it.copy(
+            sideWindowButtonVisible = visible,
+            isSideWindowOpen = if (!visible) false else it.isSideWindowOpen
+        )
+    }
+    fun toggleSideWindowDockSide() = _uiState.update { it.copy(sideWindowOnLeft = !it.sideWindowOnLeft) }
     fun setRecordingPreset(preset: RecordingPreset) {
         _uiState.update {
             when (preset) {

@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.ViewCompact
+import androidx.compose.material.icons.filled.ViewSidebar
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -141,6 +142,15 @@ fun SettingsScreen(
                         onCheckedChange = viewModel::toggleAutoHideOverlay,
                         accentColor = TextSecondary,
                         testTag = "settings_autohide_toggle"
+                    )
+                    ToggleFeatureRow(
+                        title = "Floating Side Window Button",
+                        subtitle = "Show draggable DS HUD tab on screen edge",
+                        icon = Icons.Filled.ViewSidebar,
+                        checked = state.sideWindowButtonVisible,
+                        onCheckedChange = viewModel::toggleSideWindowButtonVisible,
+                        accentColor = CrimsonBright,
+                        testTag = "settings_side_window_toggle"
                     )
                 }
             }
