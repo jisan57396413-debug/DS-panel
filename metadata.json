@@ -1,0 +1,6 @@
+{
+  "name": "Crimson HUD",
+  "description": "Fictional dark black and neon red battle-royale gaming control panel UI simulator for entertainment and video production.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
